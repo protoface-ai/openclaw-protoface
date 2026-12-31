@@ -1,0 +1,54 @@
+{
+  "name": "@protoface-team/openclaw-protoface",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Protoface text model provider for OpenClaw",
+  "homepage": "https://www.protoface.com",
+  "license": "MIT",
+  "author": "Protoface team",
+  "engines": {
+    "node": ">=24.16.0 <25 || >=26.1.0"
+  },
+  "files": [
+    "dist",
+    "src",
+    "scripts",
+    "assets/icon.png",
+    "openclaw.plugin.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.3"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.12.23"
+  },
+  "openclaw": {
+    "extensions": [
+      "./src/index.js"
+    ],
+    "providers": [
+      "protoface"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.12.23",
+      "minGatewayVersion": "2026.12.23"
+    },
+    "build": {
+      "openclawVersion": "2026.12.23",
+      "pluginSdkVersion": "2026.12.23"
+    },
+    "install": {
+      "clawhubSpec": "@protoface-team/openclaw-protoface",
+      "defaultChoice": "clawhub",
+      "minHostVersion": ">=2026.12.23"
+    },
+    "runtimeExtensions": [
+      "./dist/index.js"
+    ]
+  }
+}
